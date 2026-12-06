@@ -8,19 +8,20 @@ import os
 
 BITCOIN_CALL = "By December 2027 Bitcoin passes $200,000,"
 GOLD_CALL = "gold passes $5,000,"
-AI_TWIST = (
-    "and an AI agent buys a house with the profit \u2014 "
-    "then charges its owner rent."
-)
+AI_BUY = "and an AI agent buys a house with the profit"
+EM_DASH = "\u2014"
+AI_RENT = "then charges its owner rent."
 
-ENTRY_TEXT = BITCOIN_CALL + " " + GOLD_CALL + " " + AI_TWIST
+ENTRY_PARTS = [BITCOIN_CALL, GOLD_CALL, AI_BUY, EM_DASH, AI_RENT]
+
+ENTRY_TEXT = " ".join(ENTRY_PARTS)
 
 EXPECTED_LENGTH = 137
 
 
 def build_entry() -> str:
-    """Assemble the entry text from its named parts."""
-    return BITCOIN_CALL + " " + GOLD_CALL + " " + AI_TWIST
+    """Assemble the entry text by joining its named parts."""
+    return " ".join(ENTRY_PARTS)
 
 
 def main() -> None:
